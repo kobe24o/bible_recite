@@ -13,6 +13,7 @@ import '../../plans/domain/plan_draft_builder.dart';
 import '../../plans/domain/plan_models.dart';
 import '../../plans/domain/plan_task_chapter_groups.dart';
 import '../../plans/presentation/plan_editor_dialog.dart';
+import '../../plans/presentation/plan_passage_picker_dialog.dart';
 import '../../quiz/application/quiz_preparation_controller.dart';
 import '../../quiz/application/quiz_providers.dart';
 import '../../quiz/domain/quiz_scope.dart';
@@ -807,6 +808,15 @@ class _PassageScreenState extends ConsumerState<PassageScreen>
         context: context,
         builder: (_) => PlanEditorDialog(
           books: books,
+          scripture: scripture,
+          onAddPassages: () => showDialog<List<PlanPassageSelection>>(
+            context: context,
+            builder: (_) => PlanPassagePickerDialog(
+              books: books,
+              scripture: scripture,
+              translationId: widget.translationId,
+            ),
+          ),
           initial: PlanEditorDraft(
             title: '$chapterTitle 背诵计划',
             translationId: widget.translationId,

@@ -607,6 +607,57 @@ void main() {
   );
 
   testWidgets(
+    'add passage button works when creating a plan from the passage screen',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            scriptureRepositoryProvider.overrideWith(
+              (ref) async => FakeRepositoryForPassage(),
+            ),
+          ],
+          child: const MaterialApp(
+            locale: Locale('zh'),
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+            ],
+            supportedLocales: [Locale('zh'), Locale('en')],
+            home: PassageScreen(
+              translationId: 'eng-web',
+              bookId: 'JHN',
+              chapter: 3,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('add-to-plan-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('新建计划'));
+      await tester.pumpAndSettle();
+
+      // Regression for issue #4: the add-passage button used to be disabled
+      // when the editor was opened from the passage screen, because no
+      // onAddPassages callback was supplied.
+      final addButton = find.byKey(const Key('add-plan-passage'));
+      expect(addButton, findsOneWidget);
+      expect(
+        tester.widget<OutlinedButton>(addButton).onPressed,
+        isNotNull,
+      );
+
+      await tester.tap(addButton);
+      await tester.pumpAndSettle();
+      expect(find.text('添加经文'), findsWidgets);
+      // The passage picker exposes its save action as "添加".
+      expect(find.widgetWithText(FilledButton, '添加'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'keeps chapter quiz entry disabled while its question is pending',
     (tester) async {
       await tester.pumpWidget(
