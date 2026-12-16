@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:bible_recite/src/features/plans/presentation/plans_screen.dart';
+import 'package:bible_recite/src/features/plans/presentation/plan_passage_picker_dialog.dart';
 import 'package:bible_recite/src/features/scripture/domain/scripture_models.dart';
 import '../scripture/scripture_browser_screen_test.dart'
     show FakeRepositoryForPassage;
