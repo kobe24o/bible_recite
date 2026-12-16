@@ -1,0 +1,21 @@
+{
+  "baseBranch": "master",
+  "branchPrefix": "agent-issue-",
+  "pipeline": {
+    "verify": ["flutter", "test", "test/plans/plan_editor_dialog_test.dart", "test/plans/plan_passage_picker_test.dart"],
+    "report": "ci-report.json",
+    "logsDir": "ci-logs"
+  },
+  "limits": {
+    "maxPerRun": 2,
+    "maxFixRounds": 3
+  },
+  "review": {
+    "guide": "REVIEW.md",
+    "checklist": [
+      "改动是否真正让“添加经文”按钮可用并成功写入计划",
+      "是否覆盖编辑已有计划与新建计划两条路径",
+      "是否补充了对应回归测试"
+    ]
+  }
+}
